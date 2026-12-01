@@ -26,7 +26,7 @@
       const tel = String(r.phone).replace(/[^\d+]/g, '');
       return `<article class="req req-${st}" data-id="${esc(r.id)}">
         <div class="req-top"><strong>${esc(r.name)}</strong><span class="req-badge ${st}">${LABEL[st]}</span></div>
-        <div class="req-meta"><a href="tel:${esc(tel)}">${esc(r.phone)}</a>${r.grade ? `<span>Класс: ${esc(r.grade)}</span>` : ''}<time>${fmt(r.createdAt)}</time></div>
+        <div class="req-meta"><a href="tel:${esc(tel)}">${esc(r.phone)}</a>${r.grade ? `<span>Класс: ${esc(r.grade)}</span>` : ''}${r.consentAt ? '<span>Согласие дано</span>' : ''}<time>${fmt(r.createdAt)}</time></div>
         ${st !== 'pending' && r.handledBy ? `<div class="req-by">${LABEL[st]}: ${esc(r.handledBy)}, ${fmt(r.handledAt)}</div>` : ''}
         <textarea class="req-note" rows="2" maxlength="500" placeholder="Заметка (необязательно)" data-note>${esc(r.note || '')}</textarea>
         <div class="req-actions">

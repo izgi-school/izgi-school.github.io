@@ -203,6 +203,7 @@ async function handle(req) {
     if (body.website) return json({ ok: true });
     const name = String(body.name || "").trim().slice(0, 80), phone = String(body.phone || "").trim().slice(0, 30);
     const grade = String(body.grade || "").trim().slice(0, 20), lang = String(body.lang || "").slice(0, 5);
+    if (body.consent !== true) return json({ ok: false, error: "Нужно согласие на обработку персональных данных." }, 400);
     if (name.length < 2) return json({ ok: false, error: "Укажите имя." }, 400);
     if (!/^[+\d][\d\s()\-]{6,24}$/.test(phone) || phone.replace(/\D/g, "").length < 9) return json({ ok: false, error: "Проверьте номер телефона." }, 400);
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?", now = Date.now();
@@ -212,7 +213,7 @@ async function handle(req) {
     rl[ip] = [...(rl[ip] || []), now];
     await put("rl", rl);
     const reqs = await get("requests", []);
-    const item = { id: "r-" + now.toString(36) + rand(), createdAt: now, name, phone, grade, lang, status: "pending", note: "", handledBy: "", handledAt: 0 };
+    const item = { id: "r-" + now.toString(36) + rand(), createdAt: now, name, phone, grade, lang, status: "pending", note: "", handledBy: "", handledAt: 0, consentAt: now };
     reqs.unshift(item);
     await put("requests", reqs.slice(0, 2000));
     const job = Promise.all(list.filter((u) => can(u, "requests")).map((u) => notify(u.id, { title: "Новая заявка", body: name + (grade ? " · " + grade + " класс" : ""), url: "admin.html#requests", tag: "req-" + item.id })));

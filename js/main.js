@@ -92,7 +92,11 @@ if(form){
   }));
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    if(!validate()){
+    const cons=form.querySelector('#consent'),cerr=form.querySelector('#f-consent-err');
+    const okc=!cons||cons.checked;
+    if(cerr)cerr.hidden=okc;if(cons)cons.setAttribute('aria-invalid',okc?'false':'true');
+    const okf=validate();
+    if(!okf||!okc){
       const bad=form.querySelector('[aria-invalid="true"]');if(bad)bad.focus();
       return;
     }
@@ -100,7 +104,7 @@ if(form){
     const btn=form.querySelector('button[type=submit]');if(btn)btn.disabled=true;
     const toast=t=>{const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.append(el);setTimeout(()=>el.remove(),4200)};
     const fallback=()=>{saveRequest(rec);if(mailLink)mailLink.href=mailHref(rec);if(done)done.hidden=false;toast(tr('form.fail'))};
-    fetch((window.IZGI_API||'/api')+'/requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:rec.name,phone:rec.phone,grade:rec.grade,lang:rec.lang,website:(form.website&&form.website.value)||''})})
+    fetch((window.IZGI_API||'/api')+'/requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:rec.name,phone:rec.phone,grade:rec.grade,lang:rec.lang,consent:true,website:(form.website&&form.website.value)||''})})
       .then(r=>r.json().catch(()=>({})).then(d=>({r,d})))
       .then(({r,d})=>{
         if(r.ok&&d.ok){form.reset();if(done)done.hidden=true;toast(tr('form.success'))}
