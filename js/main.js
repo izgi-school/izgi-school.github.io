@@ -82,7 +82,7 @@ if(form){
     arr.unshift(rec);localStorage.setItem(k,JSON.stringify(arr.slice(0,200)));
   }catch(e){}};
   const mailHref=rec=>{
-    const to=(tr('school.mail')||'info@izgi.kg').trim();
+    const to=(tr('school.mail')||'info@izgi.edu.kg').trim();
     const subject='Заявка на экскурсию — '+rec.name;
     const body=['Имя: '+rec.name,'Телефон: '+rec.phone,'Класс: '+rec.grade,'','Отправлено с сайта ИЗГИ'].join('\n');
     return 'mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);

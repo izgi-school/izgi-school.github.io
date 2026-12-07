@@ -66,7 +66,7 @@ async function notify(userId, payload) {
     if (!subs.length) return;
     const wp = (await import("npm:web-push@3.6.7")).default;
     const v = await vapid();
-    wp.setVapidDetails(env("VAPID_SUBJECT") || "mailto:info@izgi.kg", v.publicKey, v.privateKey);
+    wp.setVapidDetails(env("VAPID_SUBJECT") || "mailto:info@izgi.edu.kg", v.publicKey, v.privateKey);
     const dead = [];
     await Promise.all(subs.map(async (sub) => {
       try { await wp.sendNotification(sub, JSON.stringify(payload), { TTL: 86400, urgency: "high", timeout: 6000 }); }
@@ -339,7 +339,7 @@ async function handle(req) {
     let wp;
     try { wp = (await import("npm:web-push@3.6.7")).default; } catch (e) { return json({ ok: false, count: subs.length, error: "Не удалось загрузить библиотеку отправки: " + String(e).slice(0, 120) }); }
     const v = await vapid();
-    wp.setVapidDetails(env("VAPID_SUBJECT") || "mailto:info@izgi.kg", v.publicKey, v.privateKey);
+    wp.setVapidDetails(env("VAPID_SUBJECT") || "mailto:info@izgi.edu.kg", v.publicKey, v.privateKey);
     const res = [], dead = [];
     await Promise.all(subs.map(async (sub) => {
       try { await wp.sendNotification(sub, JSON.stringify({ title: "Проверка уведомлений", body: "Если вы видите это сообщение, уведомления работают.", url: "tasks.html", tag: "test" }), { TTL: 600, urgency: "high", timeout: 6000 }); res.push({ ok: true }); }
