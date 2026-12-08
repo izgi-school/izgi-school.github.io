@@ -98,3 +98,6 @@
 /* кнопки управления в панели */
 .iconbtn svg,.btn svg.i{width:1em;height:1em;vertical-align:-.12em}
 .iconbtn svg{width:16px;height:16px}
+
+/* логотип в подвале: белый знак ИЗГИ без плитки */
+.foot-logo{font-size:0;width:60px;height:60px;border-radius:0;background:url("../assets/badge-96.png") center/contain no-repeat;box-shadow:none}
