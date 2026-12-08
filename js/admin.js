@@ -286,7 +286,29 @@ $('#nAdd').addEventListener('click',()=>{
         const ph=window.IZGI_AVATAR&&window.IZGI_AVATAR.get(acc.id);if(ph)m.photo=ph;
         persist('Сохранено');renderTeamList();say('Данные обновлены из аккаунта');
       });
-      c.append(meta,h,st,p,photoCtl(m,renderTeamList,480,true,'team',arr),sync,del);teamList.appendChild(c);
+      const edit=document.createElement('button');edit.type='button';edit.className='btn sm';edit.textContent='Изменить';
+      edit.addEventListener('click',()=>{
+        const f=document.createElement('div');f.className='team-edit';f.style.cssText='display:grid;gap:8px;margin:10px 0';
+        const mk=(label,val,tag)=>{const w=document.createElement('label');w.style.cssText='display:grid;gap:4px;font-size:.78rem;font-weight:600;color:var(--mut)';w.append(label);const i=document.createElement(tag||'input');i.className=tag?'ta':'inp';i.value=val||'';if(tag)i.rows=3;w.append(i);f.append(w);return i};
+        const nI=mk('Имя и фамилия',(m.name&&(m.name.ru||m.name.kg||m.name.en))||'');
+        const rI=mk('Должность',(m.role&&(m.role.ru||m.role.kg||m.role.en))||'');
+        const dI=mk('Описание',(m.desc&&(m.desc.ru||m.desc.kg||m.desc.en))||'','textarea');
+        const row=document.createElement('div');row.style.cssText='display:flex;gap:8px';
+        const ok=document.createElement('button');ok.type='button';ok.className='btn sm pri';ok.textContent='Сохранить';
+        const no=document.createElement('button');no.type='button';no.className='btn sm';no.textContent='Отмена';
+        row.append(ok,no);f.append(row);
+        no.addEventListener('click',renderTeamList);
+        ok.addEventListener('click',()=>{
+          const nm=nI.value.trim();if(nm.length<2){say('Укажите имя');return}
+          if(!(LOC.team&&LOC.team.length))LOC.team=arr;
+          m.name={ru:nm,kg:nm,en:nm};m.letter=nm.charAt(0).toUpperCase();
+          const keep=(old,v)=>{const o=old||{};const ru=o.ru||'';return{ru:v,kg:(!o.kg||o.kg===ru)?v:o.kg,en:(!o.en||o.en===ru)?v:o.en}};
+          m.role=keep(m.role,rI.value.trim());m.desc=keep(m.desc,dI.value.trim());
+          persist('Сохранено');renderTeamList();
+        });
+        c.replaceChildren(f);nI.focus();
+      });
+      c.append(meta,h,st,p,photoCtl(m,renderTeamList,480,true,'team',arr),edit,sync,del);teamList.appendChild(c);
     });
   }
   /* ----- добавить уже зарегистрированных сотрудников ----- */
@@ -327,6 +349,12 @@ $('#nAdd').addEventListener('click',()=>{
   }
   if($('#tPickAll'))$('#tPickAll').addEventListener('click',()=>addFromAccounts(auth.users()));
   window.addEventListener('staffchange',renderPick);
+  /* переименовали аккаунт — обновляем имя в карточке команды (если она связана с этим аккаунтом) */
+  window.addEventListener('izgi:account-renamed',(e)=>{
+    const d=e.detail||{};const L=teamNow();let hit=false;
+    L.forEach(m=>{if(m.uid===d.id){m.name={ru:d.name,kg:d.name,en:d.name};m.letter=d.name.trim().charAt(0).toUpperCase();hit=true}});
+    if(hit){if(!(LOC.team&&LOC.team.length))LOC.team=L;persist('Имя обновлено и в команде');renderTeamList()}
+  });
 
   $('#tAdd').addEventListener('click',()=>{
     const name=$('#tName').value.trim();

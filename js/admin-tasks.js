@@ -493,8 +493,10 @@
       patch.perms = {};
       dlg.querySelectorAll('[data-perm]').forEach(c => { patch.perms[c.dataset.perm] = c.checked; });
     }
+    const prevName = editing.name, editedId = editing.id;
     const result = auth.editUser(editing.id, patch);
     if (!result.ok) { $('#accError').textContent = result.error; return; }
+    if (result.user && result.user.name && result.user.name !== prevName) window.dispatchEvent(new CustomEvent('izgi:account-renamed', { detail: { id: editedId, name: result.user.name, oldName: prevName } }));
     dlg.close();
     showToast(patch.password ? 'Сохранено. Новый пароль передайте сотруднику лично.' : 'Изменения сохранены');
     renderEmployeeSelects(); renderBoard(); renderAccounts(); renderTaskList();
