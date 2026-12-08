@@ -130,7 +130,7 @@
       const acts=document.createElement('div');
       acts.className='actions';
       const tag=document.createElement('span');tag.className='tag';tag.textContent=ch?'изменено':'—';
-      const btn=document.createElement('button');btn.type='button';btn.className='btn sm ghost';btn.textContent='↺';btn.title='Вернуть исходный текст';
+      const btn=document.createElement('button');btn.type='button';btn.className='btn sm ghost';btn.innerHTML='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';btn.setAttribute('aria-label','Вернуть исходный текст');btn.title='Вернуть исходный текст';
       btn.addEventListener('click',()=>{delete LOC.text[lang][key];persist('Сохранено');renderText();updateCount()});
       acts.append(tag,btn);
       row.append(info,ta,acts);
@@ -193,7 +193,7 @@
       const durCustom=document.createElement('input');durCustom.placeholder='свой текст';durCustom.value=(it.dur&&it.dur.indexOf('bell.')===0)?'':it.dur||'';
       const cell=document.createElement('div');cell.style.display='grid';cell.style.gap='4px';cell.append(name,custom);
       const durCell=document.createElement('div');durCell.style.display='grid';durCell.style.gap='4px';durCell.append(dur,durCustom);
-      const del=document.createElement('button');del.type='button';del.className='btn sm danger';del.textContent='✕';
+      const del=document.createElement('button');del.type='button';del.className='btn sm danger';del.innerHTML='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';del.setAttribute('aria-label','Удалить');
       const upd=()=>{
         LOC.schedule=LOC.schedule||[];
         const arr=LOC.schedule.length?LOC.schedule:sched().map(x=>({...x}));

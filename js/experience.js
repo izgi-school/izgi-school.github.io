@@ -301,7 +301,7 @@
     const ico = document.createElement('span');
     ico.className = 'result-icon';
     ico.setAttribute('aria-hidden', 'true');
-    ico.textContent = qScore === QUIZ.length ? '🏆' : '✏️';
+    ico.setAttribute('data-ico', qScore === QUIZ.length ? 'trophy' : 'pencil');
     const h = document.createElement('h3');
     h.textContent = qScore === QUIZ.length ? quizTotal(tr('home.quiz.perfect')) : quizTotal(tr('home.quiz.result')).replace('{n}', String(qScore));
     const p = document.createElement('p');
