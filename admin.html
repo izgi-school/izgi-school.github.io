@@ -9,26 +9,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap&subset=cyrillic">
-<link rel="stylesheet" href="css/admin.css?v=202612081540">
-<link rel="stylesheet" href="css/staff.css?v=202612081540"><link rel="stylesheet" href="css/icons.css?v=202612081540">
-<script src="js/avatar.js?v=202612081540" defer></script>
-<script src="js/config.js?v=202612081540"></script>
-<script src="js/content-data.js?v=202612081540" defer></script>
-<script src="js/site-data.js?v=202612081540" defer></script>
-<script src="js/i18n.js?v=202612081540" defer></script>
-<script src="js/sync.js?v=202612081540" defer></script>
-<script src="js/staff-auth.js?v=202612081540" defer></script>
-<script src="js/tasks-store.js?v=202612081540" defer></script>
-<script src="js/admin.js?v=202612081540" defer></script>
-<script src="js/staff-ui.js?v=202612081540" defer></script>
-<script src="js/admin-settings.js?v=202612081540" defer></script>
-<script src="js/admin-rating.js?v=202612081540" defer></script>
-<script src="js/admin-requests.js?v=202612081540" defer></script>
-<script src="js/admin-tasks.js?v=202612081540" defer></script>
+<link rel="stylesheet" href="css/admin.css?v=202612090850">
+<link rel="stylesheet" href="css/staff.css?v=202612090850"><link rel="stylesheet" href="css/icons.css?v=202612090850">
+<script src="js/avatar.js?v=202612090850" defer></script>
+<script src="js/config.js?v=202612090850"></script>
+<script src="js/content-data.js?v=202612090850" defer></script>
+<script src="js/site-data.js?v=202612090850" defer></script>
+<script src="js/i18n.js?v=202612090850" defer></script>
+<script src="js/sync.js?v=202612090850" defer></script>
+<script src="js/staff-auth.js?v=202612090850" defer></script>
+<script src="js/tasks-store.js?v=202612090850" defer></script>
+<script src="js/admin.js?v=202612090850" defer></script>
+<script src="js/staff-ui.js?v=202612090850" defer></script>
+<script src="js/admin-settings.js?v=202612090850" defer></script>
+<script src="js/admin-rating.js?v=202612090850" defer></script>
+<script src="js/admin-requests.js?v=202612090850" defer></script>
+<script src="js/admin-tasks.js?v=202612090850" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="theme-color" content="#01a09c">
-<script src="js/clean-url.js?v=202612081540" defer></script>
+<script src="js/clean-url.js?v=202612090850" defer></script>
 </head>
 <body hidden>
 <header class="abar">
@@ -222,7 +222,7 @@
 
   <section class="panel" data-panel="texts" hidden>
     <h2>Тексты сайта</h2>
-    <p class="hint">Все надписи трёх языков. Правки сохраняются сразу и видны на сайте после обновления страницы. Зелёная полоска слева — изменённая строка.</p>
+    <p class="hint">Все надписи четырёх языков (RU, KG, EN, TR). Правки сохраняются сразу и видны на сайте после обновления страницы. Зелёная полоска слева — изменённая строка.</p>
     <div class="toolbar">
       <input class="inp grow" id="tSearch" type="search" placeholder="Поиск по ключу или по тексту…">
       <select class="sel" id="tGroup" style="max-width:220px"></select>
@@ -230,6 +230,7 @@
         <option value="ru">RU</option>
         <option value="kg">KG</option>
         <option value="en">EN</option>
+        <option value="tr">TR</option>
       </select>
       <label class="chk"><input type="checkbox" id="tChanged"> только изменённые</label>
       <span class="counter" id="tCount"></span>
@@ -259,17 +260,19 @@
       <div class="langs3" style="margin-bottom:10px">
         <div><span class="lbl">Категория</span><select class="sel" id="nCat"><option value="event">Событие</option><option value="notice">Объявление</option></select></div>
         <div><span class="lbl">Цвет карточки</span><input class="inp" id="nColor" type="color" value="#01a09c"></div>
-        <div><span class="lbl">Дата (RU / KG / EN)</span><input class="inp" id="nDate" placeholder="12 марта 2026"></div>
+        <div><span class="lbl">Дата (RU / KG / EN / TR)</span><input class="inp" id="nDate" placeholder="12 марта 2026"></div>
       </div>
       <div class="langs3">
         <div><span class="lbl">Заголовок RU</span><input class="inp" id="nH3ru" placeholder="День открытых дверей"></div>
         <div><span class="lbl">Заголовок KG</span><input class="inp" id="nH3kg" placeholder="Эшик күнү"></div>
         <div><span class="lbl">Заголовок EN</span><input class="inp" id="nH3en" placeholder="Open day"></div>
+        <div><span class="lbl">Заголовок TR</span><input class="inp" id="nH3tr" placeholder="Açık kapı günü"></div>
       </div>
       <div class="langs3" style="margin-top:10px">
         <div><span class="lbl">Текст RU</span><textarea class="ta" id="nPru"></textarea></div>
         <div><span class="lbl">Текст KG</span><textarea class="ta" id="nPkg"></textarea></div>
         <div><span class="lbl">Текст EN</span><textarea class="ta" id="nPen"></textarea></div>
+        <div><span class="lbl">Текст TR</span><textarea class="ta" id="nPtr"></textarea></div>
       </div>
       <div style="margin-top:10px"><span class="lbl">Фото (необязательно)</span><input type="file" accept="image/*" id="nPhoto"><img id="nPhotoPrev" class="ph-prev" alt="" hidden></div>
 <div class="actsrow" style="margin-top:12px">
@@ -293,17 +296,19 @@
       <div class="langs3" style="margin-bottom:10px">
         <div><span class="lbl">Буква в кружке</span><input class="inp" id="tLetter" maxlength="2" placeholder="А"></div>
         <div><span class="lbl">Цвет карточки</span><input class="inp" id="tColor" type="color" value="#113fd2"></div>
-        <div><span class="lbl">Имя (RU / KG / EN)</span><input class="inp" id="tName" placeholder="Имя Фамилия"></div>
+        <div><span class="lbl">Имя (все языки)</span><input class="inp" id="tName" placeholder="Имя Фамилия"></div>
       </div>
       <div class="langs3">
         <div><span class="lbl">Должность RU</span><input class="inp" id="tRoleRu"></div>
         <div><span class="lbl">Должность KG</span><input class="inp" id="tRoleKg"></div>
         <div><span class="lbl">Должность EN</span><input class="inp" id="tRoleEn"></div>
+        <div><span class="lbl">Должность TR</span><input class="inp" id="tRoleTr"></div>
       </div>
       <div class="langs3" style="margin-top:10px">
         <div><span class="lbl">Описание RU</span><textarea class="ta" id="tDescRu"></textarea></div>
         <div><span class="lbl">Описание KG</span><textarea class="ta" id="tDescKg"></textarea></div>
         <div><span class="lbl">Описание EN</span><textarea class="ta" id="tDescEn"></textarea></div>
+        <div><span class="lbl">Описание TR</span><textarea class="ta" id="tDescTr"></textarea></div>
       </div>
       <div style="margin-top:10px"><span class="lbl">Фото (необязательно)</span><input type="file" accept="image/*" id="tPhoto"><img id="tPhotoPrev" class="ph-prev" alt="" hidden></div>
 <div class="actsrow" style="margin-top:12px">
@@ -315,7 +320,7 @@
 
   <section class="panel" data-panel="contacts" hidden>
     <h2>Контакты и реквизиты</h2>
-    <p class="hint">Самые ходовые поля — телефон, почта, адрес и часы работы. Подходят для всех трёх языков.</p>
+    <p class="hint">Самые ходовые поля — телефон, почта, адрес и часы работы. Подходят для всех четырёх языков (RU, KG, EN, TR).</p>
     <div class="rows" id="cRows"></div>
   </section>
 

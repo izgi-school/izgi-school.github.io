@@ -15,7 +15,7 @@
   if($('#dirRole'))$('#dirRole').textContent=auth.levelLabel(me);
   if($('#btnLogout'))$('#btnLogout').addEventListener('click',()=>{auth.logout(true);location.replace('index.html')});
   const DICT=(window.I18N&&window.I18N.dict)||{};
-  const LANGS=['ru','kg','en'];
+  const LANGS=['ru','kg','en','tr'];
   const KEY='izgi.content.v1';
   const store={
     load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return d&&typeof d==='object'?d:{}}catch(e){return {}}},
@@ -249,15 +249,15 @@
   pickNew($('#nPhoto'),$('#nPhotoPrev'),'_nPhoto',1000,false);pickNew($('#tPhoto'),$('#tPhotoPrev'),'_tPhoto',480,true);
   const clearNew=(id,key)=>{window[key]='';$('#'+id).value='';$('#'+id+'Prev').hidden=true};
 $('#nAdd').addEventListener('click',()=>{
-    const h3ru=$('#nH3ru').value.trim(),h3kg=$('#nH3kg').value.trim(),h3en=$('#nH3en').value.trim();
-    if(!h3ru&&!h3kg&&!h3en){say('Заполните заголовок');return}
+    const h3ru=$('#nH3ru').value.trim(),h3kg=$('#nH3kg').value.trim(),h3en=$('#nH3en').value.trim(),h3tr=$('#nH3tr').value.trim();
+    if(!h3ru&&!h3kg&&!h3en&&!h3tr){say('Заполните заголовок');return}
     const date=$('#nDate').value.trim();
     const item={cat:$('#nCat').value,color:$('#nColor').value,
-      date:{ru:date,kg:date,en:date},
-      h3:{ru:h3ru,kg:h3kg||h3ru,en:h3en||h3ru},
-      p:{ru:$('#nPru').value.trim(),kg:$('#nPkg').value.trim()||$('#nPru').value.trim(),en:$('#nPen').value.trim()||$('#nPru').value.trim()}};
+      date:{ru:date,kg:date,en:date,tr:date},
+      h3:{ru:h3ru,kg:h3kg||h3ru,en:h3en||h3ru,tr:h3tr||h3ru},
+      p:{ru:$('#nPru').value.trim(),kg:$('#nPkg').value.trim()||$('#nPru').value.trim(),en:$('#nPen').value.trim()||$('#nPru').value.trim(),tr:$('#nPtr').value.trim()||$('#nPru').value.trim()}};
     LOC.news=LOC.news||[];LOC.news.push(item);persist('Сохранено');
-    $('#nH3ru').value=$('#nH3kg').value=$('#nH3en').value=$('#nPru').value=$('#nPkg').value=$('#nPen').value='';
+    $('#nH3ru').value=$('#nH3kg').value=$('#nH3en').value=$('#nH3tr').value=$('#nPru').value=$('#nPkg').value=$('#nPen').value=$('#nPtr').value='';
     {const L=LOC.news;if(window._nPhoto&&L&&L.length)L[L.length-1].photo=window._nPhoto;persist('Сохранено');clearNew('nPhoto','_nPhoto')}renderNewsList();say('Новость добавлена');
   });
 
@@ -280,8 +280,8 @@ $('#nAdd').addEventListener('click',()=>{
       const sync=document.createElement('button');sync.type='button';sync.className='btn sm';sync.textContent='Обновить из аккаунта';sync.hidden=!acc;
       sync.addEventListener('click',()=>{
         if(!(LOC.team&&LOC.team.length))LOC.team=arr;
-        m.name={ru:acc.name,kg:acc.name,en:acc.name};
-        m.role={ru:acc.position||'',kg:(m.role&&m.role.kg)||acc.position||'',en:(m.role&&m.role.en)||acc.position||''};
+        m.name={ru:acc.name,kg:acc.name,en:acc.name,tr:acc.name};
+        m.role={ru:acc.position||'',kg:(m.role&&m.role.kg)||acc.position||'',en:(m.role&&m.role.en)||acc.position||'',tr:(m.role&&m.role.tr)||acc.position||''};
         m.letter=(acc.name||'?').trim().charAt(0).toUpperCase();if(acc.color)m.color=acc.color;
         const ph=window.IZGI_AVATAR&&window.IZGI_AVATAR.get(acc.id);if(ph)m.photo=ph;
         persist('Сохранено');renderTeamList();say('Данные обновлены из аккаунта');
@@ -301,8 +301,8 @@ $('#nAdd').addEventListener('click',()=>{
         ok.addEventListener('click',()=>{
           const nm=nI.value.trim();if(nm.length<2){say('Укажите имя');return}
           if(!(LOC.team&&LOC.team.length))LOC.team=arr;
-          m.name={ru:nm,kg:nm,en:nm};m.letter=nm.charAt(0).toUpperCase();
-          const keep=(old,v)=>{const o=old||{};const ru=o.ru||'';return{ru:v,kg:(!o.kg||o.kg===ru)?v:o.kg,en:(!o.en||o.en===ru)?v:o.en}};
+          m.name={ru:nm,kg:nm,en:nm,tr:nm};m.letter=nm.charAt(0).toUpperCase();
+          const keep=(old,v)=>{const o=old||{};const ru=o.ru||'';return{ru:v,kg:(!o.kg||o.kg===ru)?v:o.kg,en:(!o.en||o.en===ru)?v:o.en,tr:(!o.tr||o.tr===ru)?v:o.tr}};
           m.role=keep(m.role,rI.value.trim());m.desc=keep(m.desc,dI.value.trim());
           persist('Сохранено');renderTeamList();
         });
@@ -318,7 +318,7 @@ $('#nAdd').addEventListener('click',()=>{
     const photo=window.IZGI_AVATAR&&window.IZGI_AVATAR.get(u.id);
     const pos=u.position||'';
     return Object.assign({uid:u.id,letter:(u.name||'?').trim().charAt(0).toUpperCase(),color:u.color||'#01a09c',
-      name:{ru:u.name,kg:u.name,en:u.name},role:{ru:pos,kg:pos,en:pos},desc:{ru:'',kg:'',en:''}},photo?{photo}:{});
+      name:{ru:u.name,kg:u.name,en:u.name,tr:u.name},role:{ru:pos,kg:pos,en:pos,tr:pos},desc:{ru:'',kg:'',en:'',tr:''}},photo?{photo}:{});
   }
   function addFromAccounts(list){
     const have=new Set(teamNow().map(m=>m.uid).filter(Boolean));
@@ -352,21 +352,21 @@ $('#nAdd').addEventListener('click',()=>{
   /* переименовали аккаунт — обновляем имя в карточке команды (если она связана с этим аккаунтом) */
   window.addEventListener('izgi:account-renamed',(e)=>{
     const d=e.detail||{};const L=teamNow();let hit=false;
-    L.forEach(m=>{if(m.uid===d.id){m.name={ru:d.name,kg:d.name,en:d.name};m.letter=d.name.trim().charAt(0).toUpperCase();hit=true}});
+    L.forEach(m=>{if(m.uid===d.id){m.name={ru:d.name,kg:d.name,en:d.name,tr:d.name};m.letter=d.name.trim().charAt(0).toUpperCase();hit=true}});
     if(hit){if(!(LOC.team&&LOC.team.length))LOC.team=L;persist('Имя обновлено и в команде');renderTeamList()}
   });
 
   $('#tAdd').addEventListener('click',()=>{
     const name=$('#tName').value.trim();
     if(!name){say('Укажите имя');return}
-    const descRu=$('#tDescRu').value.trim(),descKg=$('#tDescKg').value.trim()||descRu,descEn=$('#tDescEn').value.trim()||descRu;
-    const roleRu=$('#tRoleRu').value.trim(),roleKg=$('#tRoleKg').value.trim()||roleRu,roleEn=$('#tRoleEn').value.trim()||roleRu;
+    const descRu=$('#tDescRu').value.trim(),descKg=$('#tDescKg').value.trim()||descRu,descEn=$('#tDescEn').value.trim()||descRu,descTr=$('#tDescTr').value.trim()||descRu;
+    const roleRu=$('#tRoleRu').value.trim(),roleKg=$('#tRoleKg').value.trim()||roleRu,roleEn=$('#tRoleEn').value.trim()||roleRu,roleTr=$('#tRoleTr').value.trim()||roleRu;
     LOC.team=LOC.team||[];
     LOC.team.push({letter:$('#tLetter').value.trim()||name[0],color:$('#tColor').value,
-      name:{ru:name,kg:name,en:name},role:{ru:roleRu,kg:roleKg,en:roleEn},desc:{ru:descRu,kg:descKg,en:descEn}});
+      name:{ru:name,kg:name,en:name,tr:name},role:{ru:roleRu,kg:roleKg,en:roleEn,tr:roleTr},desc:{ru:descRu,kg:descKg,en:descEn,tr:descTr}});
     persist('Сохранено');
-    $('#tName').value=$('#tLetter').value=$('#tRoleRu').value=$('#tRoleKg').value=$('#tRoleEn').value='';
-    $('#tDescRu').value=$('#tDescKg').value=$('#tDescEn').value='';
+    $('#tName').value=$('#tLetter').value=$('#tRoleRu').value=$('#tRoleKg').value=$('#tRoleEn').value=$('#tRoleTr').value='';
+    $('#tDescRu').value=$('#tDescKg').value=$('#tDescEn').value=$('#tDescTr').value='';
     {const L=LOC.team;if(window._tPhoto&&L&&L.length)L[L.length-1].photo=window._tPhoto;persist('Сохранено');clearNew('tPhoto','_tPhoto')}renderTeamList();say('Сотрудник добавлен');
   });
 

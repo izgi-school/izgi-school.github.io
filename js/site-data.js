@@ -17,7 +17,7 @@
   /* Правки из ссылки (предпросмотр в админке) имеют приоритет над localStorage */
   const loc=fromUrl()||read();
   const out={text:{}};
-  ['ru','kg','en'].forEach(l=>{
+  ['ru','kg','en','tr'].forEach(l=>{
     const t=Object.assign({},(pub.text||{})[l]||{},(loc.text||{})[l]||{});
     if(Object.keys(t).length)out.text[l]=t;
   });
